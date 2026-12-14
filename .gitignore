@@ -25,3 +25,9 @@ output/
 # Artefak IDE/OS
 .DS_Store
 Thumbs.db
+
+docs/video_penjelasan_proyek.mp4
+docs/naskah_narasi_video.md
+docs/Dokumentasi_Proyek_Sentimen_Gojek.pdf
+.Trash-0
+src/.ipynb_checkpoints

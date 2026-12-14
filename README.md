@@ -40,7 +40,7 @@ Pipeline Big Data sederhana berbasis **Docker Compose** dengan **Apache Hadoop H
     └── arsitektur_pipeline.md
 ```
 
-## Langkah Menjalankan (Bagian Sentuhan Manual)
+## Langkah Menjalankan
 
 ### 1. Jalankan Seluruh Container Docker
 ```powershell
@@ -50,14 +50,14 @@ docker compose up -d --build
 - JupyterLab: `http://localhost:8888`
 - Dasbor Streamlit: `http://localhost:8501`
 
-### 2. Unggah Dataset Mentah ke HDFS *(Sentuhan Manual)*
+### 2. Unggah Dataset Mentah ke HDFS
 Letakkan file Parquet hasil scraping di `data/raw_reviews.parquet`, lalu unggah ke HDFS:
 ```powershell
 docker exec namenode hdfs dfs -mkdir -p /data /output
 docker exec namenode hdfs dfs -put -f /workspace_data/raw_reviews.parquet /data/raw_reviews.parquet
 ```
 
-### 3. Jalankan Pipeline PySpark *(Sentuhan Manual)*
+### 3. Jalankan Pipeline PySpark
 Jalankan seluruh tahap (`Pre-Processing` -> `clean_reviews.parquet` -> `Training & Tuning` -> `/output/*.parquet`) dari container `pyspark-jupyter`:
 ```powershell
 docker exec -it pyspark-jupyter python -m src.pipeline --stage all

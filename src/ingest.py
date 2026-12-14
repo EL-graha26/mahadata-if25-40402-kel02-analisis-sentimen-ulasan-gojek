@@ -36,7 +36,7 @@ def load_raw_reviews(
 ) -> Tuple[DataFrame, int]:
     """Membaca dataset mentah Parquet dari HDFS (NameNode & DataNode).
 
-    [SENTUHAN MANUAL] Pastikan file Parquet mentah sudah diunggah ke HDFS di path
+    Pastikan file Parquet mentah sudah diunggah ke HDFS di path
     `hdfs://namenode:9000/data/raw_reviews.parquet` sebelum menjalankan pipeline.
     """
     print(f"[DEBUG][Ingest] Membaca blok data mentah dari: {hdfs_raw_path}")
